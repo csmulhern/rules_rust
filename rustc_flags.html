@@ -166,11 +166,12 @@ rustc_flags(<a href="#rustc_flags-name">name</a>, <a href="#rustc_flags-deps">de
 </pre>
 <p>Flags for rustc, for use in the <code>rustc_flags</code> attribute of <code>rust_toolchain</code>.</p>
 <p>These targets are configured with the toolchain that uses them, so <code>flags</code> may <code>select()</code> on the
-toolchain's target platform:</p>
+platform. One toolchain can then serve platforms that share a target triple, such as x86-64 machines
+at different microarchitecture levels:</p>
 <pre><code class="language-python">rustc_flags(
-    name = "aarch64_flags",
+    name = "x86_64_v3",
     flags = select({
-        "@platforms//cpu:aarch64": ["-Ctarget-cpu=neoverse-n1"],
+        "//platforms:x86_64_v3": ["-Ctarget-cpu=x86-64-v3"],
         "//conditions:default": [],
     }),
 )
